@@ -128,7 +128,7 @@ cyclistic-2019/
     └── station_categories.csv    # категорії 22 найпопулярніших станцій
 ```
 
-Дані для Tableau (`trips_tableau.hyper`, `station_events.hyper`) не включено через розмір: їх створюють скрипти в папці `output/`.
+Файли, які підключено до Tableau (`trips_tableau.hyper`, 73 МБ, і `station_events.hyper`, 36 МБ), у репозиторій не завантажено: вони завеликі для GitHub. Їх можна створити заново скриптами з папки `python/` (див. «Як запустити»); файли з'являться в папці `output/`.
 
 ## Як запустити
 
