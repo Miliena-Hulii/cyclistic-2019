@@ -30,7 +30,7 @@ COLUMNS = [
     "start_date", "month_num", "month_name", "season", "dow_num", "day_name", "day_type", "hour",
     "usertype", "gender_clean", "age", "age_group",
     "from_station_id", "from_station_name", "to_station_id", "to_station_name", "route_name",
-    "is_round_trip", "duration_min", "duration_bucket",
+    "is_round_trip", "duration_min",
 ]
 
 
