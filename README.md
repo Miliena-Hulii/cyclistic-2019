@@ -106,8 +106,8 @@ python/cyclistic_pipeline.py
         │
         ├──► output/trips_clean.parquet      (усі поїздки з прапорцями)
         │        │
-        │        ├──► python/parquet_to_tableau.py     → trips_tableau.hyper   (1 рядок = 1 поїздка)
-        │        └──► python/station_events_tableau.py → station_events.hyper  (баланс станцій)
+        │        ├──► python/parquet_to_tableau.py     → trips_tableau.hyper
+        │        └──► python/station_events_tableau.py → station_events.hyper
         │
         ▼
 Tableau: екстракти → аркуші → 9 дашбордів → Story → Tableau Public
@@ -118,6 +118,7 @@ Tableau: екстракти → аркуші → 9 дашбордів → Story 
 ```
 cyclistic-2019/
 ├── README.md
+├── LICENSE                           # MIT
 ├── requirements.txt
 ├── images/                           # скріншоти дашбордів
 ├── python/
@@ -125,7 +126,7 @@ cyclistic-2019/
 │   ├── parquet_to_tableau.py         # таблиця поїздок для Tableau (.hyper / .csv)
 │   └── station_events_tableau.py     # події станцій: відправлення −1, прибуття +1 (баланс)
 └── reference/
-    └── station_categories.csv    # категорії 22 найпопулярніших станцій
+    └── station_categories.csv        # категорії 22 найпопулярніших станцій
 ```
 
 Файли, які підключено до Tableau (`trips_tableau.hyper`, 73 МБ, і `station_events.hyper`, 36 МБ), у репозиторій не завантажено: вони завеликі для GitHub. Їх можна створити заново скриптами з папки `python/` (див. «Як запустити»); файли з'являться в папці `output/`.
@@ -152,7 +153,9 @@ python python/parquet_to_tableau.py        # output/trips_tableau.hyper
 python python/station_events_tableau.py    # output/station_events.hyper
 ```
 
-Інша межа тривалості: `--cap-min 120`. Якщо `pantab` не встановлюється, додайте `--csv` до команд кроку 4.
+На Mac використовуйте `python3` і `python3 -m pip` замість `python` і `pip`.
+
+Інша межа тривалості: `--cap-min 120`. Якщо файл `.hyper` не створюється (наприклад, помилка `Failed to start a new Hyper instance`), додайте `--csv` до команд кроку 4: вийдуть CSV-файли з тими самими даними, які можна підключити до Tableau і зробити Extract.
 
 
 ## Дашборди
@@ -190,5 +193,5 @@ python python/station_events_tableau.py    # output/station_events.hyper
 - Немає ID користувача: неможливо порахувати кількість людей, частоту поїздок однієї людини чи місце проживання.
 - Стать і вік відомі лише для 39% поїздок Customer; висновки про їхній портрет стосуються лише цієї частини.
 - Немає даних про ціни й доходи, тому економічний ефект конверсії не оцінено.
-- Сегмент «схожі на підписника» показує поведінку, а не готовність купити підписку. Для цього потрібні дані про реальні переходи на підписку.
+- Сегмент «поїздки Customer, як у підписників» показує поведінку, а не готовність купити підписку. Для цього потрібні дані про реальні переходи на підписку.
 - Категорії станцій визначено вручну лише для 22 найпопулярніших станцій, решта позначені як Other.
