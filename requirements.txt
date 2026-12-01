@@ -1,0 +1,5 @@
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14.0
+# джерела для Tableau (.hyper): parquet_to_tableau.py, station_events_tableau.py
+pantab>=4.0
